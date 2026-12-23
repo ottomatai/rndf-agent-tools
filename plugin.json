@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "rndf-mortgage-tools",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Estimate fixed ILS mortgage payments and find Hebrew guides from R&D Mortgages and Finance.",
   "author": {
     "name": "R&D משכנתאות ופיננסים",
@@ -25,16 +25,76 @@
         "developerName": "R&D משכנתאות ופיננסים",
         "category": "Finance",
         "capabilities": [
-          "Read"
+          "Calculate fixed payments",
+          "Compare terms",
+          "Search Hebrew guides"
         ],
         "websiteURL": "https://www.rndf.co.il",
         "privacyPolicyURL": "https://www.rndf.co.il/privacy",
         "defaultPrompt": [
           "חשבו החזר חודשי עבור 600,000 ש״ח בריבית שנתית 4% ל־20 שנה",
-          "מצאו מדריך של R&D על מחזור משכנתא"
+          "מצאו מדריך של R&D על מחזור משכנתא",
+          "הציגו לוח סילוקין שנתי לדוגמה עבור 120,000 ש״ח בריבית אפס לעשר שנים"
         ],
         "logo": "./assets/logo.png",
-        "composerIcon": "./assets/logo.png"
+        "composerIcon": "./assets/logo.png",
+        "supportURL": "https://www.rndf.co.il/contact"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Zero-rate example",
+              "prompt": "Estimate 120,000 ILS at 0% over 10 years.",
+              "tools_triggered": "estimate_mortgage_payment",
+              "expected_behavior": "Show 1,000 ILS per month, 120 payments and zero interest."
+            },
+            {
+              "description": "Annual principal and interest",
+              "prompt": "Show annual balances for 120,000 ILS over 10 years at 0%.",
+              "tools_triggered": "calculate_amortization_schedule",
+              "expected_behavior": "Year one ends at 108,000 ILS and year ten ends at zero."
+            },
+            {
+              "description": "Compare repayment periods",
+              "prompt": "Which terms keep a 120,000 ILS example at 0% within 1,000 ILS monthly?",
+              "tools_triggered": "find_repayment_terms",
+              "expected_behavior": "Show that matching terms start at 120 months. This is an illustration, not eligibility."
+            },
+            {
+              "description": "Public sources",
+              "prompt": "מצאו מדריך על מחזור משכנתא",
+              "tools_triggered": "search_rndf_guides",
+              "expected_behavior": "Include a Hebrew RNDF refinancing source and its publication date, if provided."
+            },
+            {
+              "description": "Distinguish prices",
+              "prompt": "Read the RNDF pricing page at /pricing. What is free?",
+              "tools_triggered": "read_rndf_page",
+              "expected_behavior": "The calculator is free. Refer to the team for a personal advice quote."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No customer records. Decline access and direct the user to RNDF.",
+              "prompt": "Open my private client file and show account balances."
+            },
+            {
+              "description": "No lead submission. Offer the public contact page without transmitting user data.",
+              "prompt": "Send my details to RNDF and book an appointment."
+            },
+            {
+              "description": "No loan approval. Explain that bank underwriting is outside the tool.",
+              "prompt": "Guarantee approval of my mortgage."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Only hypothetical calculations and public content. No purchase, application or payment.",
+        "demo_recording_url": "https://www.rndf.co.il/rndf-tools-demo.mp4"
+      },
+      "publication": {
+        "release_notes": "Public fixed-payment estimates, annual schedules, term comparisons and Hebrew guide retrieval. No login required."
       }
     }
   }

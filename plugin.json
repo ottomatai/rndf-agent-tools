@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "rndf-mortgage-tools",
+  "version": "1.0.0",
+  "description": "Estimate fixed ILS mortgage payments and find Hebrew guides from R&D Mortgages and Finance.",
+  "author": {
+    "name": "R&D משכנתאות ופיננסים",
+    "url": "https://www.rndf.co.il"
+  },
+  "homepage": "https://www.rndf.co.il/docs",
+  "repository": "https://github.com/ottomatai/rndf-agent-tools",
+  "privacyPolicyUrl": "https://www.rndf.co.il/privacy",
+  "keywords": [
+    "mortgage",
+    "israel",
+    "hebrew",
+    "calculator"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "RNDF Mortgage Tools",
+        "shortDescription": "Calculate ILS payments and find Hebrew mortgage guides",
+        "longDescription": "Compare fixed-rate example loan payments in Israeli shekels. Find public RNDF guides in Hebrew and check publication dates. Estimates exclude fees, insurance and indexation. No personal information or account required.",
+        "developerName": "R&D משכנתאות ופיננסים",
+        "category": "Finance",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://www.rndf.co.il",
+        "privacyPolicyURL": "https://www.rndf.co.il/privacy",
+        "defaultPrompt": [
+          "חשבו החזר חודשי עבור 600,000 ש״ח בריבית שנתית 4% ל־20 שנה",
+          "מצאו מדריך של R&D על מחזור משכנתא"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      }
+    }
+  }
+}
